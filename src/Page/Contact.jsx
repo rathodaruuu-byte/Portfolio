@@ -575,42 +575,430 @@ const ContactStyles = React.memo(() => (
       color: var(--blue);
     }
 
-    /* =========================
-       RESPONSIVE
-    ========================= */
-    @media (max-width: 960px) {
-      .apple-contact-panel {
-        grid-template-columns: 1fr;
-      }
-    }
+   
+/* =========================================
+   RESPONSIVE DESIGN - ALL DEVICES
+========================================= */
 
-    @media (max-width: 600px) {
-      .apple-contact-section {
-        padding: 68px 14px 36px;
-      }
+/* LAPTOP AND SMALL DESKTOP */
+@media (max-width: 1200px) {
+  .apple-contact-container {
+    width: 100%;
+    max-width: 1100px;
+  }
 
-      .apple-contact-info,
-      .apple-contact-form-card {
-        padding: 30px 22px;
-        border-radius: 24px;
-      }
+  .apple-contact-info,
+  .apple-contact-form-card {
+    padding: 36px 30px;
+  }
 
-      .apple-contact-top,
-      .apple-contact-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-    }
+  .apple-contact-panel {
+    gap: 20px;
+  }
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      .apple-contact-section *,
-      .apple-contact-section *::before,
-      .apple-contact-section *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
+/* TABLET LANDSCAPE */
+@media (max-width: 960px) {
+  .apple-contact-section {
+    min-height: auto;
+    padding: 85px 24px 45px;
+  }
+
+  .apple-contact-container {
+    width: 100%;
+    max-width: 760px;
+  }
+
+  .apple-contact-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 38px;
+  }
+
+  .apple-contact-info,
+  .apple-contact-form-card {
+    width: 100%;
+    min-width: 0;
+    padding: 36px;
+  }
+
+  .apple-contact-heading {
+    margin-bottom: 36px;
+  }
+}
+
+/* TABLET PORTRAIT */
+@media (max-width: 768px) {
+  .apple-contact-section {
+    padding: 76px 20px 40px;
+  }
+
+  .apple-contact-top {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .apple-contact-status {
+    font-size: 10px;
+  }
+
+  .apple-contact-heading h1 {
+    font-size: clamp(38px, 7vw, 54px);
+    letter-spacing: -1.7px;
+  }
+
+  .apple-contact-heading p {
+    font-size: 14px;
+  }
+
+  .apple-contact-info,
+  .apple-contact-form-card {
+    padding: 30px 26px;
+    border-radius: 24px;
+  }
+
+  .apple-contact-info h2 {
+    font-size: clamp(29px, 5vw, 38px);
+  }
+
+  .apple-form-heading h3 {
+    font-size: 24px;
+  }
+
+  .apple-contact-bottom {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .apple-contact-section {
+    width: 100%;
+    min-height: auto;
+    padding: 65px 14px 32px;
+  }
+
+  .apple-contact-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* TOP BAR */
+  .apple-contact-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 30px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .apple-contact-status {
+    gap: 7px;
+    font-size: 9px;
+  }
+
+  /* HEADING */
+  .apple-contact-heading {
+    margin-bottom: 30px;
+  }
+
+  .apple-contact-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .apple-contact-heading h1 {
+    font-size: clamp(36px, 9vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -1.6px;
+    margin-bottom: 14px;
+  }
+
+  .apple-contact-heading h1 br {
+    display: none;
+  }
+
+  .apple-contact-heading h1 span {
+    display: block;
+  }
+
+  .apple-contact-heading p {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* MAIN PANEL */
+  .apple-contact-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  /* CARDS */
+  .apple-contact-info,
+  .apple-contact-form-card {
+    width: 100%;
+    min-width: 0;
+    padding: 25px 19px;
+    border-radius: 22px;
+  }
+
+  .apple-contact-info {
+    gap: 30px;
+  }
+
+  .apple-info-label {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+
+  .apple-contact-info h2 {
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+  }
+
+  .apple-info-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+
+  /* CONTACT DETAILS */
+  .apple-contact-details {
+    width: 100%;
+    gap: 11px;
+  }
+
+  .apple-detail-card {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 11px;
+    gap: 10px;
+    border-radius: 16px;
+  }
+
+  .apple-detail-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    font-size: 15px;
+    border-radius: 11px;
+  }
+
+  .apple-detail-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .apple-detail-text small {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .apple-detail-text h4 {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .apple-detail-actions {
+    gap: 5px;
+  }
+
+  .apple-copy-btn {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    font-size: 11px;
+    border-radius: 8px;
+  }
+
+  .apple-detail-arrow {
+    font-size: 11px;
+  }
+
+  /* SOCIAL */
+  .apple-contact-social-area span {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .apple-contact-socials {
+    gap: 9px;
+  }
+
+  .apple-contact-socials a {
+    width: 41px;
+    height: 41px;
+    font-size: 16px;
+  }
+
+  /* FORM */
+  .apple-form-heading {
+    margin-bottom: 22px;
+  }
+
+  .apple-form-heading span {
+    font-size: 10px;
+  }
+
+  .apple-form-heading h3 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .apple-form-heading p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .apple-input-group {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 16px;
+  }
+
+  .apple-input-group label {
+    font-size: 10px;
+  }
+
+  .apple-input-group input,
+  .apple-input-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 13px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .apple-input-group textarea {
+    min-height: 110px;
+  }
+
+  /* SUBMIT BUTTON */
+  .apple-contact-submit {
+    width: 100%;
+  }
+
+  .submit-content {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  /* FORM FOOTER */
+  .apple-form-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+    line-height: 1.5;
+  }
+
+  /* BOTTOM FOOTER */
+  .apple-contact-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding-top: 18px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .apple-contact-section {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .apple-contact-info,
+  .apple-contact-form-card {
+    padding: 22px 15px;
+    border-radius: 19px;
+  }
+
+  .apple-contact-heading h1 {
+    font-size: 35px;
+  }
+
+  .apple-contact-info h2 {
+    font-size: 27px;
+  }
+
+  .apple-detail-card {
+    gap: 8px;
+    padding: 12px 9px;
+  }
+
+  .apple-detail-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .apple-detail-text h4 {
+    font-size: 11px;
+  }
+
+  .apple-copy-btn {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+  }
+
+  .apple-form-heading h3 {
+    font-size: 20px;
+  }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 320px) {
+  .apple-contact-section {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .apple-contact-info,
+  .apple-contact-form-card {
+    padding: 19px 12px;
+  }
+
+  .apple-contact-heading h1 {
+    font-size: 32px;
+  }
+
+  .apple-detail-card {
+    gap: 6px;
+  }
+
+  .apple-detail-text h4 {
+    font-size: 10px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .apple-contact-section *,
+  .apple-contact-section *::before,
+  .apple-contact-section *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
   `}</style>
 ));
 
