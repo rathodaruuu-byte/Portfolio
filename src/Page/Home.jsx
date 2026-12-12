@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   FaGithub,
@@ -11,6 +12,7 @@ import {
   FaRocket,
   FaCircleCheck,
 } from "react-icons/fa6";
+
 import {
   SiReact,
   SiNodedotjs,
@@ -24,38 +26,47 @@ const HomeStyles = React.memo(() => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap');
 
-    /* ===== GPU KEYFRAMES ===== */
+    /* ==============================
+       ANIMATIONS
+    ============================== */
+
     @keyframes fadeUp {
-      from { opacity: 0; transform: translate3d(0, 22px, 0); }
-      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+
     @keyframes fadeRight {
-      from { opacity: 0; transform: translate3d(-18px, 0, 0); }
-      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
     }
+
     @keyframes beaconScale {
-      0% { transform: scale(1); opacity: 0.75; }
-      75%, 100% { transform: scale(2.5); opacity: 0; }
+      0% { transform: scale(1); opacity: .75; }
+      100% { transform: scale(2.5); opacity: 0; }
     }
+
     @keyframes floatY {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50%      { transform: translate3d(0, -10px, 0); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
     }
+
     @keyframes spinSlow {
       to { transform: rotate(360deg); }
     }
+
     @keyframes marquee {
-      from { transform: translate3d(0, 0, 0); }
-      to   { transform: translate3d(-50%, 0, 0); }
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
-    @keyframes lineScale {
-      from { transform: scaleX(0); }
-      to   { transform: scaleX(1); }
-    }
+
     @keyframes bounceDown {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50%      { transform: translate3d(0, 5px, 0); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
     }
+
+    /* ==============================
+       MAIN SECTION
+    ============================== */
 
     .apple-home,
     .apple-home * {
@@ -67,35 +78,51 @@ const HomeStyles = React.memo(() => (
       --cyan: #38BDF8;
       --ink: #0F172A;
       --muted: #64748B;
-      --surface: #F8FAFC;
+
       position: relative;
+      isolation: isolate;
       width: 100%;
       min-height: 100vh;
-      padding: 108px 24px 44px;
-      background: #FFFFFF;
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 112px 24px 45px;
+
       display: flex;
       align-items: center;
+
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+
       overflow: hidden;
+      overflow: clip;
     }
 
-    /* ===== LIGHTWEIGHT BACKGROUND ORNAMENTS (NO HEAVY BLUR) ===== */
+    .apple-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1240px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+
+    /* ==============================
+       BACKGROUND
+    ============================== */
+
     .apple-bg-orb {
       position: absolute;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 0;
-      will-change: transform;
+      z-index: -1;
     }
 
     .orb-one {
-      width: 620px;
-      height: 620px;
+      width: min(620px, 75vw);
+      aspect-ratio: 1;
       background: radial-gradient(
         circle,
-        rgba(0, 113, 227, 0.14) 0%,
-        rgba(56, 189, 248, 0.06) 42%,
+        rgba(0,113,227,.13),
+        rgba(56,189,248,.05) 45%,
         transparent 70%
       );
       top: -180px;
@@ -104,16 +131,16 @@ const HomeStyles = React.memo(() => (
     }
 
     .orb-two {
-      width: 560px;
-      height: 560px;
+      width: min(560px, 75vw);
+      aspect-ratio: 1;
       background: radial-gradient(
         circle,
-        rgba(99, 102, 241, 0.11) 0%,
-        rgba(0, 113, 227, 0.05) 45%,
+        rgba(99,102,241,.10),
+        rgba(0,113,227,.04) 45%,
         transparent 70%
       );
-      bottom: -200px;
-      left: -160px;
+      bottom: -180px;
+      left: -150px;
       animation: floatY 12s ease-in-out infinite reverse;
     }
 
@@ -121,70 +148,66 @@ const HomeStyles = React.memo(() => (
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(15,23,42,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,23,42,.025) 1px, transparent 1px);
       background-size: 44px 44px;
-      -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 42%, #000 35%, transparent 100%);
-      mask-image: radial-gradient(ellipse 78% 68% at 50% 42%, #000 35%, transparent 100%);
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
     }
 
-    .apple-wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1240px;
-      margin: auto;
-    }
+    /* ==============================
+       HERO GRID
+    ============================== */
 
     .apple-bento-hero {
       display: grid;
-      grid-template-columns: 1.24fr 0.86fr;
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      gap: clamp(16px, 2.5vw, 26px);
+      width: 100%;
+      align-items: stretch;
     }
 
-    /* ===== BENTO CARDS (GPU SHADOW OPACITY) ===== */
+    /* ==============================
+       COMMON CARD
+    ============================== */
+
     .apple-card {
       position: relative;
-      background: linear-gradient(145deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.85));
+      min-width: 0;
+      background: linear-gradient(
+        145deg,
+        rgba(248,250,252,.97),
+        rgba(241,245,249,.90)
+      );
+      border: 1px solid rgba(15,23,42,.07);
       border-radius: 30px;
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.08);
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease;
-      opacity: 0;
-      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+      box-shadow: 0 18px 40px -16px rgba(15,23,42,.10);
 
-    .apple-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: 0 28px 60px -14px rgba(15, 23, 42, 0.14);
       opacity: 0;
-      pointer-events: none;
-      z-index: -1;
-      transition: opacity 0.35s ease;
+      animation: fadeUp .75s ease forwards;
+
+      transition:
+        transform .35s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
     }
 
     .apple-card:hover {
-      transform: translate3d(0, -5px, 0);
-      border-color: rgba(0, 113, 227, 0.18);
+      transform: translateY(-5px);
+      border-color: rgba(0,113,227,.20);
+      box-shadow: 0 24px 48px -18px rgba(15,23,42,.15);
     }
 
-    .apple-card:hover::after {
-      opacity: 1;
-    }
+    /* ==============================
+       INTRO CARD
+    ============================== */
 
-    /* ===== LEFT INTRO CARD ===== */
     .apple-intro-card {
-      padding: 58px 54px;
+      padding: clamp(28px, 4.5vw, 58px);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-width: 0;
     }
 
     .apple-badge {
@@ -192,33 +215,22 @@ const HomeStyles = React.memo(() => (
       align-items: center;
       gap: 9px;
       width: fit-content;
-      padding: 7px 15px;
+      max-width: 100%;
+      padding: 8px 14px;
       background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15,23,42,.07);
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: .5px;
       color: #334155;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      margin-bottom: 24px;
-      opacity: 0;
-      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .apple-badge:hover {
-      transform: translate3d(0, -1px, 0);
-      border-color: rgba(0, 113, 227, 0.25);
-    }
-
-    .badge-spark {
-      color: var(--blue);
-      font-size: 12px;
+      margin-bottom: 26px;
+      animation: fadeUp .6s ease forwards;
     }
 
     .apple-dot {
       position: relative;
+      flex-shrink: 0;
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -231,7 +243,12 @@ const HomeStyles = React.memo(() => (
       inset: 0;
       border-radius: 50%;
       background: #10B981;
-      animation: beaconScale 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      animation: beaconScale 2s infinite;
+    }
+
+    .badge-spark {
+      color: var(--blue);
+      flex-shrink: 0;
     }
 
     .apple-eyebrow {
@@ -243,113 +260,115 @@ const HomeStyles = React.memo(() => (
       letter-spacing: 3px;
       color: var(--muted);
       margin-bottom: 12px;
-      opacity: 0;
-      animation: fadeRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeRight .6s ease forwards;
     }
 
     .eyebrow-line {
       width: 34px;
       height: 2px;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      flex-shrink: 0;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
       border-radius: 2px;
-      transform-origin: left center;
-      animation: lineScale 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* NAME */
 
     .apple-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      margin: 0 0 14px;
-      font-size: clamp(50px, 5.8vw, 82px);
+      margin: 0 0 16px;
+      font-size: clamp(42px, 5.4vw, 78px);
       font-weight: 900;
-      line-height: 1.02;
+      line-height: 1.08;
       letter-spacing: -2.8px;
-      background: linear-gradient(135deg, #0F172A 15%, #1E293B 55%, #0071E3 100%);
+      overflow-wrap: anywhere;
+
+      background: linear-gradient(
+        135deg,
+        #0F172A 15%,
+        #1E293B 55%,
+        #0071E3 100%
+      );
+
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeUp .7s ease forwards;
     }
 
     .apple-name span {
       -webkit-text-fill-color: var(--blue);
     }
 
+    /* ROLE */
+
     .apple-role {
       display: flex;
       align-items: center;
       gap: 12px;
       margin: 0 0 18px;
-      font-size: 20px;
+      font-size: clamp(16px, 1.8vw, 21px);
       font-weight: 700;
-      letter-spacing: -0.3px;
+      line-height: 1.4;
       color: #1E293B;
-      opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeUp .7s ease forwards;
+      min-width: 0;
     }
 
     .role-chip {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
       display: grid;
       place-items: center;
-      border-radius: 10px;
-      background: rgba(0, 113, 227, 0.1);
+      border-radius: 11px;
+      background: rgba(0,113,227,.10);
       color: var(--blue);
-      font-size: 14px;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-    }
-
-    .apple-intro-card:hover .role-chip {
-      transform: rotate(-6deg) scale(1.06);
-      background: rgba(0, 113, 227, 0.16);
     }
 
     .apple-description {
-      margin: 0 0 26px;
-      max-width: 480px;
-      font-size: 15.5px;
-      line-height: 1.7;
+      margin: 0 0 25px;
+      max-width: 490px;
+      font-size: clamp(14px, 1.25vw, 15.5px);
+      line-height: 1.8;
       color: var(--muted);
-      opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      overflow-wrap: break-word;
+      animation: fadeUp .7s ease forwards;
     }
 
-    /* STAT CHIPS */
+    /* ==============================
+       STAT CHIPS
+    ============================== */
+
     .apple-stat-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-      opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      gap: 9px;
+      margin-bottom: 27px;
+      animation: fadeUp .7s ease forwards;
     }
 
     .stat-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 7px;
+      padding: 9px 12px;
       background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(15,23,42,.07);
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.2s ease,
-                  color 0.2s ease;
+      white-space: nowrap;
+      transition: .25s ease;
     }
 
     .stat-chip:hover {
-      border-color: rgba(0, 113, 227, 0.35);
-      color: var(--ink);
-      transform: translate3d(0, -2px, 0);
+      transform: translateY(-2px);
+      border-color: rgba(0,113,227,.35);
     }
 
     .stat-chip svg {
       color: var(--blue);
-      font-size: 12px;
+      flex-shrink: 0;
     }
 
     .stat-chip strong {
@@ -357,14 +376,16 @@ const HomeStyles = React.memo(() => (
       font-weight: 800;
     }
 
-    /* ===== ACTIONS (MATCHING NAVBAR CTA) ===== */
+    /* ==============================
+       BUTTONS
+    ============================== */
+
     .apple-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
-      opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      margin-bottom: 30px;
+      animation: fadeUp .7s ease forwards;
     }
 
     .apple-btn-primary {
@@ -372,23 +393,20 @@ const HomeStyles = React.memo(() => (
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5px;
+      padding: 2px;
       border-radius: 999px;
       text-decoration: none;
+      background: linear-gradient(135deg,#0071E3,#38BDF8,#6366F1);
       overflow: hidden;
-      background: linear-gradient(135deg, #0071E3, #38BDF8, #6366F1);
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: .3s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
     .btn-primary-bg {
       position: absolute;
-      inset: 1.5px;
-      border-radius: 999px;
+      inset: 2px;
+      border-radius: inherit;
       background: #0F172A;
-      transition: opacity 0.25s ease;
-      z-index: 0;
     }
 
     .btn-primary-content {
@@ -396,108 +414,72 @@ const HomeStyles = React.memo(() => (
       z-index: 1;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      padding: 13px 26px;
+      padding: 13px 24px;
       border-radius: 999px;
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
-      overflow: hidden;
-    }
-
-    .btn-primary-content::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: translateX(-160%) skewX(-22deg);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      white-space: nowrap;
     }
 
     .btn-primary-arrow {
       display: inline-flex;
-      font-size: 12px;
-      color: #38BDF8;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+      color: var(--cyan);
     }
 
     .apple-btn-primary:hover {
-      transform: translate3d(0, -2px, 0) scale(1.015);
-    }
-
-    .apple-btn-primary:hover .btn-primary-bg {
-      opacity: 0;
-    }
-
-    .apple-btn-primary:hover .btn-primary-content::before {
-      transform: translateX(280%) skewX(-22deg);
-    }
-
-    .apple-btn-primary:hover .btn-primary-arrow {
-      color: #FFFFFF;
-      transform: translate3d(2px, -2px, 0);
-    }
-
-    .apple-btn-primary:active {
-      transform: scale(0.98);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,113,227,.25);
     }
 
     .apple-btn-secondary {
       display: inline-flex;
       align-items: center;
-      padding: 14px 26px;
+      justify-content: center;
+      padding: 14px 24px;
       border-radius: 999px;
       background: #FFFFFF;
       color: var(--ink);
-      font-size: 14.5px;
+      border: 1px solid rgba(15,23,42,.10);
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.2s ease,
-                  border-color 0.2s ease;
+      white-space: nowrap;
+      transition: .3s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
     .apple-btn-secondary:hover {
       background: #F1F5F9;
-      border-color: rgba(15, 23, 42, 0.2);
-      transform: translate3d(0, -2px, 0);
+      transform: translateY(-3px);
     }
 
-    .apple-btn-secondary:active {
-      transform: scale(0.98);
-    }
+    /* ==============================
+       SOCIAL LINKS
+    ============================== */
 
-    /* ===== SOCIALS ===== */
     .apple-socials {
       display: flex;
-      gap: 10px;
-      opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      flex-wrap: wrap;
+      gap: 11px;
+      animation: fadeUp .7s ease forwards;
     }
 
     .apple-socials a {
-      width: 42px;
-      height: 42px;
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
       background: #FFFFFF;
       color: #334155;
-      display: grid;
-      place-items: center;
+      border: 1px solid rgba(15,23,42,.08);
       font-size: 16px;
       text-decoration: none;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.2s ease,
-                  color 0.2s ease,
-                  border-color 0.2s ease;
+      transition: .3s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -505,39 +487,41 @@ const HomeStyles = React.memo(() => (
       background: var(--blue);
       color: #FFFFFF;
       border-color: var(--blue);
-      transform: translate3d(0, -3px, 0) rotate(6deg);
+      transform: translateY(-4px);
     }
 
-    /* ===== RIGHT PHOTO CARD ===== */
+    /* ==============================
+       PHOTO CARD
+    ============================== */
+
     .apple-photo-card {
       position: relative;
-      padding: 36px 36px 0;
+      min-width: 0;
+      min-height: 540px;
+      padding: 36px 28px 0;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       overflow: hidden;
-      min-height: 540px;
     }
 
     .apple-photo-ring {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 410px;
-      height: 410px;
-      margin: -205px 0 0 -205px;
-      border: 1.5px dashed rgba(0, 113, 227, 0.28);
+      width: min(410px, 90%);
+      aspect-ratio: 1;
+      margin: 0;
+      transform: translate(-50%, -50%);
+      border: 1.5px dashed rgba(0,113,227,.25);
       border-radius: 50%;
       animation: spinSlow 30s linear infinite;
-      will-change: transform;
       pointer-events: none;
     }
 
     .ring-two {
-      width: 480px;
-      height: 480px;
-      margin: -240px 0 0 -240px;
-      border-color: rgba(56, 189, 248, 0.16);
+      width: min(480px, 105%);
+      border-color: rgba(56,189,248,.17);
       animation-direction: reverse;
       animation-duration: 40s;
     }
@@ -547,18 +531,18 @@ const HomeStyles = React.memo(() => (
       z-index: 2;
       width: 100%;
       max-width: 350px;
-      height: 465px;
-      background: linear-gradient(160deg, #FFFFFF, #EFF6FF);
+      height: min(465px, 85%);
+      min-height: 300px;
+      background: linear-gradient(160deg,#FFFFFF,#EFF6FF);
       border-radius: 175px 175px 0 0;
-      padding: 14px 14px 0;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.12);
+      padding: 12px 12px 0;
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 18px 40px -12px rgba(15,23,42,.12);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       overflow: hidden;
       animation: floatY 8s ease-in-out infinite;
-      will-change: transform;
     }
 
     .apple-photo-arch img {
@@ -568,16 +552,15 @@ const HomeStyles = React.memo(() => (
       object-position: top center;
       display: block;
       border-radius: 160px 160px 0 0;
-      transform: translate3d(0, 0, 0) scale(1);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform .45s ease;
     }
 
     .apple-photo-card:hover .apple-photo-arch img {
-      transform: translate3d(0, 0, 0) scale(1.04);
+      transform: scale(1.04);
     }
 
     .apple-photo-arch.img-fallback {
-      background: linear-gradient(145deg, #0071E3, #38BDF8);
+      background: linear-gradient(145deg,#0071E3,#38BDF8);
       align-items: center;
       justify-content: center;
     }
@@ -587,29 +570,22 @@ const HomeStyles = React.memo(() => (
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 86px;
       font-weight: 900;
-      color: rgba(255, 255, 255, 0.92);
+      color: #FFFFFF;
     }
 
     .apple-floating-tag {
       position: absolute;
-      bottom: 24px;
-      right: 24px;
       z-index: 3;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 12px 18px;
-      border-radius: 16px;
-      box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.12);
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      bottom: 22px;
+      right: 20px;
+      background: rgba(255,255,255,.94);
+      padding: 12px 17px;
+      border-radius: 15px;
+      box-shadow: 0 12px 26px rgba(15,23,42,.10);
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .apple-photo-card:hover .apple-floating-tag {
-      transform: translate3d(0, -4px, 0);
+      gap: 3px;
+      max-width: calc(100% - 30px);
     }
 
     .tag-num {
@@ -621,16 +597,16 @@ const HomeStyles = React.memo(() => (
     .tag-title {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: .8px;
       color: var(--ink);
     }
 
     .apple-corner-label {
       position: absolute;
-      top: 26px;
-      left: 30px;
+      top: 25px;
+      left: 25px;
       z-index: 3;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 8px;
       font-size: 10px;
@@ -640,55 +616,57 @@ const HomeStyles = React.memo(() => (
     }
 
     .corner-dot {
-      position: relative;
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: #10B981;
     }
 
-    .corner-dot::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: #10B981;
-      animation: beaconScale 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
+    /* ==============================
+       TECH STACK MARQUEE
+    ============================== */
 
-    /* ===== TECH MARQUEE ===== */
     .apple-marquee-wrap {
       display: flex;
       align-items: center;
       gap: 20px;
+      width: 100%;
+      min-width: 0;
       margin-top: 28px;
-      padding: 15px 0;
-      border-top: 1px solid rgba(15, 23, 42, 0.06);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-      opacity: 0;
-      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+      padding: 17px 0;
+      border-top: 1px solid rgba(15,23,42,.07);
+      border-bottom: 1px solid rgba(15,23,42,.07);
+      animation: fadeUp .7s ease forwards;
     }
 
     .marquee-label {
       flex-shrink: 0;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       color: var(--blue);
-      padding-right: 20px;
-      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      padding-right: 18px;
+      border-right: 1px solid rgba(15,23,42,.10);
     }
 
     .apple-marquee {
       flex: 1;
+      min-width: 0;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+      );
     }
 
     .marquee-track {
       display: flex;
-      gap: 44px;
+      align-items: center;
+      gap: 35px;
       width: max-content;
       animation: marquee 24s linear infinite;
       will-change: transform;
@@ -702,101 +680,522 @@ const HomeStyles = React.memo(() => (
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
-      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .marquee-item:hover {
-      color: var(--ink);
-      background: #F1F5F9;
-      transform: translate3d(0, -1px, 0);
     }
 
     .marquee-icon {
-      font-size: 19px;
       display: grid;
       place-items: center;
+      font-size: 19px;
     }
 
-    /* ===== SCROLL HINT ===== */
+    /* ==============================
+       SCROLL INDICATOR
+    ============================== */
+
     .apple-scroll-hint {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      margin: 26px auto 0;
       width: fit-content;
+      margin: 25px auto 0;
       text-decoration: none;
       color: var(--muted);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 3px;
-      opacity: 0;
-      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
-      transition: color 0.2s ease;
-    }
-
-    .apple-scroll-hint:hover {
-      color: var(--ink);
     }
 
     .scroll-wheel {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      width: 35px;
+      height: 35px;
       display: grid;
       place-items: center;
-      font-size: 12px;
+      border: 1.5px solid rgba(15,23,42,.14);
+      border-radius: 50%;
       color: var(--blue);
-      animation: bounceDown 2s ease-in-out infinite;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      animation: bounceDown 2s infinite;
     }
 
-    .apple-scroll-hint:hover .scroll-wheel {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
-    }
+    /* ==============================
+       LAPTOP / SMALL DESKTOP
+    ============================== */
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 960px) {
-      .apple-bento-hero { grid-template-columns: 1fr; }
-      .apple-intro-card { padding: 44px 32px; }
-      .apple-photo-card { min-height: 450px; }
-      .apple-photo-ring { width: 340px; height: 340px; margin: -170px 0 0 -170px; }
-      .ring-two { width: 400px; height: 400px; margin: -200px 0 0 -200px; }
-      .apple-marquee-wrap { flex-direction: column; align-items: stretch; gap: 12px; }
-      .marquee-label { border-right: none; padding-right: 0; }
-    }
+    @media (max-width: 1100px) {
+      .apple-home {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
 
-    @media (max-width: 600px) {
-      .apple-home { padding: 92px 14px 28px; }
-      .apple-intro-card { padding: 32px 22px; border-radius: 24px; }
-      .apple-photo-card { border-radius: 24px; min-height: 390px; padding: 28px 24px 0; }
-      .apple-photo-arch { height: 350px; }
-      .apple-name { letter-spacing: -2px; }
-      .apple-floating-tag { padding: 10px 14px; bottom: 16px; right: 16px; }
-      .apple-corner-label { top: 18px; left: 20px; font-size: 9px; }
-      .apple-actions { flex-direction: column; }
-      .apple-btn-primary, .btn-primary-content, .apple-btn-secondary {
-        width: 100%;
-        justify-content: center;
+      .apple-intro-card {
+        padding: 35px 28px;
+      }
+
+      .apple-photo-card {
+        min-height: 490px;
+      }
+
+      .apple-name {
+        font-size: clamp(44px, 5.5vw, 65px);
+      }
+
+      .apple-bento-hero {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
       }
     }
 
-    /* ===== ACCESSIBILITY ===== */
+    /* ==============================
+       TABLET / IPAD LANDSCAPE
+    ============================== */
+
+    @media (max-width: 900px) {
+      .apple-home {
+        min-height: auto;
+        padding-top: 110px;
+        padding-bottom: 45px;
+      }
+
+      .apple-bento-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .apple-intro-card {
+        padding: 42px;
+      }
+
+      .apple-name {
+        font-size: clamp(55px, 9vw, 78px);
+      }
+
+      .apple-description {
+        max-width: 650px;
+      }
+
+      .apple-photo-card {
+        min-height: 480px;
+      }
+
+      .apple-photo-arch {
+        height: 420px;
+      }
+    }
+
+    /* ==============================
+       TABLET PORTRAIT
+    ============================== */
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      .apple-home {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .apple-intro-card {
+        padding: 46px;
+      }
+
+      .apple-photo-card {
+        min-height: 500px;
+      }
+
+      .apple-photo-arch {
+        width: min(75%, 370px);
+        height: 440px;
+      }
+
+      .apple-stat-chips {
+        gap: 12px;
+      }
+
+      .stat-chip {
+        font-size: 12px;
+        padding: 10px 14px;
+      }
+    }
+
+    /* ==============================
+       MOBILE
+    ============================== */
+
+    @media (max-width: 600px) {
+      .apple-home {
+        width: 100%;
+        min-height: auto;
+        padding: 100px 14px 32px;
+        display: block;
+      }
+
+      .apple-wrapper {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .apple-bento-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+      }
+
+      .apple-card {
+        border-radius: 24px;
+      }
+
+      .apple-card:hover {
+        transform: none;
+      }
+
+      .apple-intro-card {
+        padding: 30px 21px;
+      }
+
+      .apple-badge {
+        font-size: 9px;
+        padding: 8px 11px;
+        margin-bottom: 22px;
+        gap: 7px;
+        letter-spacing: .25px;
+      }
+
+      .apple-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        margin-bottom: 11px;
+      }
+
+      .apple-name {
+        font-size: clamp(43px, 12vw, 61px);
+        letter-spacing: -2.5px;
+        line-height: 1.06;
+        margin-bottom: 15px;
+      }
+
+      .apple-role {
+        font-size: 17px;
+        margin-bottom: 15px;
+      }
+
+      .role-chip {
+        width: 34px;
+        height: 34px;
+      }
+
+      .apple-description {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 21px;
+      }
+
+      .apple-stat-chips {
+        gap: 8px;
+        margin-bottom: 23px;
+      }
+
+      .stat-chip {
+        padding: 8px 10px;
+        font-size: 10px;
+      }
+
+      .apple-actions {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 25px;
+      }
+
+      .apple-btn-primary,
+      .apple-btn-secondary {
+        width: 100%;
+        min-height: 49px;
+      }
+
+      .btn-primary-content {
+        width: 100%;
+        padding: 13px 15px;
+        font-size: 14px;
+      }
+
+      .apple-btn-secondary {
+        font-size: 14px;
+      }
+
+      .apple-socials {
+        gap: 10px;
+      }
+
+      .apple-socials a {
+        width: 43px;
+        height: 43px;
+      }
+
+      .apple-photo-card {
+        min-height: 390px;
+        padding: 35px 18px 0;
+      }
+
+      .apple-photo-arch {
+        width: 80%;
+        max-width: 290px;
+        height: 345px;
+        min-height: 280px;
+        border-radius: 150px 150px 0 0;
+      }
+
+      .apple-photo-arch img {
+        border-radius: 140px 140px 0 0;
+      }
+
+      .apple-photo-ring {
+        width: min(290px, 90%);
+      }
+
+      .ring-two {
+        width: min(340px, 105%);
+      }
+
+      .apple-corner-label {
+        top: 19px;
+        left: 17px;
+        font-size: 9px;
+        letter-spacing: 1.4px;
+      }
+
+      .apple-floating-tag {
+        bottom: 15px;
+        right: 13px;
+        padding: 9px 12px;
+      }
+
+      .tag-num,
+      .tag-title {
+        font-size: 9px;
+      }
+
+      .apple-marquee-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+        margin-top: 23px;
+        padding: 15px 0;
+      }
+
+      .marquee-label {
+        border: none;
+        padding: 0;
+      }
+
+      .apple-marquee {
+        width: 100%;
+      }
+
+      .marquee-track {
+        gap: 25px;
+      }
+
+      .marquee-item {
+        font-size: 12px;
+      }
+
+      .apple-scroll-hint {
+        margin-top: 22px;
+      }
+    }
+
+    /* ==============================
+       SMALL MOBILE
+    ============================== */
+
+    @media (max-width: 380px) {
+      .apple-home {
+        padding-left: 11px;
+        padding-right: 11px;
+      }
+
+      .apple-intro-card {
+        padding: 25px 17px;
+      }
+
+      .apple-name {
+        font-size: clamp(39px, 11.5vw, 46px);
+        letter-spacing: -2px;
+      }
+
+      .apple-badge {
+        font-size: 8px;
+        padding: 7px 9px;
+      }
+
+      .apple-role {
+        font-size: 15px;
+      }
+
+      .apple-description {
+        font-size: 13px;
+      }
+
+      .stat-chip {
+        font-size: 9px;
+        padding: 8px;
+      }
+
+      .apple-photo-card {
+        min-height: 350px;
+      }
+
+      .apple-photo-arch {
+        height: 305px;
+      }
+
+      .apple-photo-ring {
+        width: min(250px, 85%);
+      }
+
+      .ring-two {
+        width: min(290px, 100%);
+      }
+
+      .apple-corner-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+    }
+
+    /* ==============================
+       EXTRA SMALL DEVICES
+    ============================== */
+
+    @media (max-width: 340px) {
+      .apple-name {
+        font-size: 37px;
+      }
+
+      .apple-intro-card {
+        padding: 22px 14px;
+      }
+
+      .apple-stat-chips {
+        gap: 6px;
+      }
+
+      .stat-chip {
+        font-size: 8px;
+      }
+
+      .apple-badge {
+        font-size: 7px;
+        gap: 5px;
+      }
+
+      .apple-role {
+        font-size: 14px;
+      }
+
+      .apple-photo-card {
+        min-height: 330px;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .apple-photo-arch {
+        width: 82%;
+        height: 285px;
+      }
+
+      .apple-floating-tag {
+        right: 9px;
+        bottom: 12px;
+        padding: 8px 10px;
+      }
+    }
+
+    /* ==============================
+       LARGE DESKTOP
+    ============================== */
+
+    @media (min-width: 1500px) {
+      .apple-home {
+        padding-top: 125px;
+      }
+
+      .apple-wrapper {
+        max-width: 1320px;
+      }
+
+      .apple-intro-card {
+        padding: 65px;
+      }
+
+      .apple-photo-card {
+        min-height: 590px;
+      }
+
+      .apple-photo-arch {
+        max-width: 390px;
+        height: 500px;
+      }
+
+      .apple-name {
+        font-size: clamp(72px, 5.2vw, 86px);
+      }
+    }
+
+    /* ==============================
+       ULTRA WIDE SCREENS
+    ============================== */
+
+    @media (min-width: 1800px) {
+      .apple-wrapper {
+        max-width: 1420px;
+      }
+
+      .apple-bento-hero {
+        gap: 32px;
+      }
+    }
+
+    /* ==============================
+       TOUCH DEVICES
+    ============================== */
+
+    @media (hover: none) {
+      .apple-card:hover,
+      .apple-socials a:hover,
+      .apple-btn-primary:hover,
+      .apple-btn-secondary:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .apple-marquee:hover .marquee-track {
+        animation-play-state: running;
+      }
+    }
+
+    /* ==============================
+       ACCESSIBILITY
+    ============================== */
+
     @media (prefers-reduced-motion: reduce) {
       .apple-home *,
       .apple-home *::before,
       .apple-home *::after {
         animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .apple-card,
+      .apple-badge,
+      .apple-name,
+      .apple-role,
+      .apple-description,
+      .apple-stat-chips,
+      .apple-actions,
+      .apple-socials,
+      .apple-marquee-wrap,
+      .apple-scroll-hint {
         opacity: 1 !important;
       }
     }
@@ -814,10 +1213,26 @@ const Home = () => {
   ];
 
   const socials = [
-    { icon: <FaGithub />, label: "GitHub", url: "https://github.com/rathodaruuu-byte" },
-    { icon: <FaLinkedin />, label: "LinkedIn", url: "https://linkedin.com/in/aryan-rathod" },
-    { icon: <FaInstagram />, label: "Instagram", url: "https://instagram.com/aryanrathod" },
-    { icon: <FaXTwitter />, label: "X", url: "https://x.com" },
+    {
+      icon: <FaGithub />,
+      label: "GitHub",
+      url: "https://github.com/rathodaruuu-byte",
+    },
+    {
+      icon: <FaLinkedin />,
+      label: "LinkedIn",
+      url: "https://linkedin.com/in/aryan-rathod",
+    },
+    {
+      icon: <FaInstagram />,
+      label: "Instagram",
+      url: "https://instagram.com/aryanrathod",
+    },
+    {
+      icon: <FaXTwitter />,
+      label: "X",
+      url: "https://x.com",
+    },
   ];
 
   return (
@@ -825,66 +1240,71 @@ const Home = () => {
       <HomeStyles />
 
       <section className="apple-home" id="home">
-        {/* LIGHTWEIGHT BACKGROUND */}
         <div className="apple-bg-orb orb-one" aria-hidden="true" />
         <div className="apple-bg-orb orb-two" aria-hidden="true" />
         <div className="apple-grid-overlay" aria-hidden="true" />
 
         <div className="apple-wrapper">
           <div className="apple-bento-hero">
-            {/* LEFT CARD */}
+
+            {/* INTRO CARD */}
+
             <div className="apple-card apple-intro-card">
-              <div className="apple-badge" style={{ animationDelay: "0.05s" }}>
-                <span className="apple-dot" aria-hidden="true" />
+              <div className="apple-badge">
+                <span className="apple-dot" />
                 <FaWandMagicSparkles className="badge-spark" />
                 AVAILABLE FOR OPPORTUNITIES • 2026
               </div>
 
-              <div className="apple-eyebrow" style={{ animationDelay: "0.12s" }}>
-                <span className="eyebrow-line" aria-hidden="true" />
-                HELLO, I&apos;M
+              <div className="apple-eyebrow">
+                <span className="eyebrow-line" />
+                HELLO, I'M
               </div>
 
-              <h1 className="apple-name" style={{ animationDelay: "0.18s" }}>
+              <h1 className="apple-name">
                 Aryan <br />
                 Rathod<span>.</span>
               </h1>
 
-              <h2 className="apple-role" style={{ animationDelay: "0.24s" }}>
+              <h2 className="apple-role">
                 <span className="role-chip">
                   <FaCode />
                 </span>
                 MERN Stack Developer
               </h2>
 
-              <p className="apple-description" style={{ animationDelay: "0.3s" }}>
+              <p className="apple-description">
                 I create modern, responsive, and user-friendly web applications.
                 Passionate about building creative digital experiences using
                 React, Node.js, and MongoDB.
               </p>
 
-              {/* STAT CHIPS */}
-              <div className="apple-stat-chips" style={{ animationDelay: "0.36s" }}>
+              {/* STATS */}
+
+              <div className="apple-stat-chips">
                 <div className="stat-chip">
                   <FaRocket />
                   <span><strong>6+</strong> Projects</span>
                 </div>
+
                 <div className="stat-chip">
                   <FaCircleCheck />
                   <span><strong>2+</strong> Years Coding</span>
                 </div>
+
                 <div className="stat-chip">
                   <FaWandMagicSparkles />
                   <span><strong>100%</strong> Responsive</span>
                 </div>
               </div>
 
-              {/* ACTIONS */}
-              <div className="apple-actions" style={{ animationDelay: "0.42s" }}>
+              {/* BUTTONS */}
+
+              <div className="apple-actions">
                 <a href="#projects" className="apple-btn-primary">
                   <span className="btn-primary-bg" aria-hidden="true" />
                   <span className="btn-primary-content">
-                    <span>Explore My Work</span>
+                    Explore My Work
                     <span className="btn-primary-arrow">
                       <FaArrowUpRightFromSquare />
                     </span>
@@ -896,14 +1316,15 @@ const Home = () => {
                 </a>
               </div>
 
-              {/* SOCIALS */}
-              <div className="apple-socials" style={{ animationDelay: "0.48s" }}>
+              {/* SOCIAL LINKS */}
+
+              <div className="apple-socials">
                 {socials.map((s) => (
                   <a
                     key={s.label}
                     href={s.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={s.label}
                     title={s.label}
                   >
@@ -913,8 +1334,12 @@ const Home = () => {
               </div>
             </div>
 
-            {/* RIGHT CARD */}
-            <div className="apple-card apple-photo-card" style={{ animationDelay: "0.22s" }}>
+            {/* PROFILE PHOTO */}
+
+            <div
+              className="apple-card apple-photo-card"
+              style={{ animationDelay: "0.2s" }}
+            >
               <div className="apple-photo-ring" aria-hidden="true" />
               <div className="apple-photo-ring ring-two" aria-hidden="true" />
 
@@ -922,6 +1347,7 @@ const Home = () => {
                 <img
                   src="/person2.png"
                   alt="Aryan Rathod"
+                  loading="eager"
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                     e.currentTarget.parentElement.classList.add("img-fallback");
@@ -935,19 +1361,27 @@ const Home = () => {
               </div>
 
               <div className="apple-corner-label">
-                AHMEDABAD, INDIA <span className="corner-dot" aria-hidden="true" />
+                AHMEDABAD, INDIA
+                <span className="corner-dot" />
               </div>
             </div>
           </div>
 
-          {/* TECH MARQUEE STRIP */}
+          {/* TECH STACK */}
+
           <div className="apple-marquee-wrap">
-            <div className="marquee-label">TECH STACK</div>
+            <div className="marquee-label">
+              TECH STACK
+            </div>
+
             <div className="apple-marquee">
               <div className="marquee-track">
                 {[...techStack, ...techStack].map((t, i) => (
                   <div className="marquee-item" key={i}>
-                    <span className="marquee-icon" style={{ color: t.color }}>
+                    <span
+                      className="marquee-icon"
+                      style={{ color: t.color }}
+                    >
                       {t.icon}
                     </span>
                     <span>{t.name}</span>
@@ -958,6 +1392,7 @@ const Home = () => {
           </div>
 
           {/* SCROLL INDICATOR */}
+
           <a href="#projects" className="apple-scroll-hint">
             <span>SCROLL</span>
             <div className="scroll-wheel">

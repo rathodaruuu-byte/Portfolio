@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import {
@@ -29,28 +30,48 @@ const Navbar = () => {
 
       const totalHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        setScrollProgress((window.scrollY / totalHeight) * 100);
-      }
+
+      setScrollProgress(
+        totalHeight > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100))
+          : 0
+      );
     };
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
 
+    const handleResize = () => {
+      if (window.innerWidth > 1024) setMenuOpen(false);
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
+    handleScroll();
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
+
+  // Prevent background scrolling when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <>
-      {/* MOBILE BACKDROP OVERLAY */}
       <div
         className={`apple-nav-backdrop ${menuOpen ? "is-visible" : ""}`}
         onClick={closeMenu}
@@ -62,7 +83,6 @@ const Navbar = () => {
           className={`apple-navbar ${scrolled ? "apple-navbar-scrolled" : ""}`}
           aria-label="Primary Navigation"
         >
-          {/* TOP SCROLL PROGRESS LINE */}
           <div className="apple-scroll-track">
             <div
               className="apple-scroll-progress"
@@ -71,7 +91,8 @@ const Navbar = () => {
           </div>
 
           <div className="apple-nav-inner">
-            {/* ANIMATED STYLISH LOGO */}
+
+            {/* LOGO */}
             <Link
               to="home"
               smooth
@@ -90,6 +111,7 @@ const Navbar = () => {
                 <span className="apple-logo-name">
                   Aryan Rathod<span className="logo-dot">.</span>
                 </span>
+
                 <small className="apple-logo-sub">
                   <span className="status-beacon" aria-hidden="true" />
                   MERN DEVELOPER
@@ -97,10 +119,11 @@ const Navbar = () => {
               </div>
             </Link>
 
-            {/* NAV LINKS & CTA */}
+            {/* NAVIGATION MENU */}
             <div
               className={`apple-nav-menu ${menuOpen ? "apple-menu-open" : ""}`}
               id="apple-navigation"
+              aria-hidden={window.innerWidth <= 1024 ? !menuOpen : undefined}
             >
               <div className="apple-nav-links">
                 {links.map((item, idx) => (
@@ -115,6 +138,7 @@ const Navbar = () => {
                     className="apple-nav-link"
                     style={{ "--i": idx }}
                     onClick={closeMenu}
+                    tabIndex={menuOpen || window.innerWidth > 1024 ? 0 : -1}
                   >
                     <span className="apple-link-icon">{item.icon}</span>
                     <span className="apple-link-label">{item.name}</span>
@@ -130,10 +154,12 @@ const Navbar = () => {
                 offset={-80}
                 className="apple-talk-btn"
                 onClick={closeMenu}
+                tabIndex={menuOpen || window.innerWidth > 1024 ? 0 : -1}
               >
                 <span className="apple-talk-bg" aria-hidden="true" />
+
                 <span className="apple-talk-content">
-                  <span>Let&apos;s Talk</span>
+                  <span>Let's Talk</span>
                   <span className="apple-talk-arrow">
                     <FaArrowUpRightFromSquare />
                   </span>
@@ -141,7 +167,7 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* MOBILE BUTTON */}
+            {/* MOBILE MENU BUTTON */}
             <button
               type="button"
               className={`apple-mobile-toggle ${menuOpen ? "is-active" : ""}`}
@@ -162,13 +188,11 @@ const Navbar = () => {
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
 
         .apple-nav-wrapper,
-        .apple-nav-wrapper * {
+        .apple-nav-wrapper *,
+        .apple-nav-backdrop {
           box-sizing: border-box;
         }
 
-        /* =========================
-           FLOATING WRAPPER & GLASS
-        ========================= */
         .apple-nav-wrapper {
           position: fixed;
           top: 0;
@@ -177,8 +201,8 @@ const Navbar = () => {
           z-index: 9999;
           padding: 0;
           pointer-events: none;
-          transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-family: 'Inter', sans-serif;
+          transition: padding 0.4s ease;
         }
 
         .apple-nav-wrapper.is-scrolled {
@@ -186,32 +210,28 @@ const Navbar = () => {
         }
 
         .apple-navbar {
-          pointer-events: auto;
           position: relative;
           width: 100%;
           max-width: 100%;
-          margin: 0 auto;
-          background: rgba(255, 255, 255, 0.72);
+          margin: auto;
+          pointer-events: auto;
+          background: rgba(255,255,255,.72);
           backdrop-filter: saturate(180%) blur(24px);
           -webkit-backdrop-filter: saturate(180%) blur(24px);
-          border-bottom: 1px solid rgba(15, 23, 42, 0.07);
-          box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
-          transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+          border-bottom: 1px solid rgba(15,23,42,.07);
+          box-shadow: 0 1px 0 rgba(255,255,255,.6) inset;
+          transition: all .4s ease;
         }
 
-        /* Floating Island state when scrolled */
         .apple-navbar-scrolled {
           max-width: 1120px;
           border-radius: 999px;
-          background: rgba(255, 255, 255, 0.86);
-          border: 1px solid rgba(15, 23, 42, 0.08);
-          box-shadow:
-            0 16px 40px -12px rgba(15, 23, 42, 0.12),
-            0 4px 12px -2px rgba(0, 113, 227, 0.06),
-            inset 0 1px 1px rgba(255, 255, 255, 0.9);
+          background: rgba(255,255,255,.86);
+          border: 1px solid rgba(15,23,42,.08);
+          box-shadow: 0 16px 40px -12px rgba(15,23,42,.12),
+                      0 4px 12px -2px rgba(0,113,227,.06);
         }
 
-        /* SCROLL PROGRESS BAR */
         .apple-scroll-track {
           position: absolute;
           top: 0;
@@ -231,15 +251,15 @@ const Navbar = () => {
 
         .apple-scroll-progress {
           height: 100%;
-          background: linear-gradient(90deg, #0071E3 0%, #38BDF8 50%, #6366F1 100%);
+          background: linear-gradient(90deg,#0071E3,#38BDF8,#6366F1);
           background-size: 200% 100%;
           animation: gradientShift 3s ease infinite;
-          transition: width 0.12s ease-out;
+          transition: width .12s ease-out;
           border-radius: 999px;
         }
 
         @keyframes gradientShift {
-          0%, 100% { background-position: 0% 50%; }
+          0%,100% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
         }
 
@@ -251,7 +271,8 @@ const Navbar = () => {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease;
+          gap: 16px;
+          transition: height .4s ease, padding .4s ease;
         }
 
         .apple-navbar-scrolled .apple-nav-inner {
@@ -259,9 +280,8 @@ const Navbar = () => {
           padding: 0 16px 0 20px;
         }
 
-        /* =========================
-           STYLISH ANIMATED LOGO
-        ========================= */
+        /* LOGO */
+
         .apple-logo {
           display: flex;
           align-items: center;
@@ -269,22 +289,23 @@ const Navbar = () => {
           text-decoration: none;
           cursor: pointer;
           user-select: none;
+          flex-shrink: 0;
+          min-width: 0;
         }
 
         .apple-logo-badge {
           position: relative;
           width: 42px;
           height: 42px;
+          flex-shrink: 0;
           border-radius: 14px;
-          background: linear-gradient(145deg, #18181B 0%, #27272A 100%);
-          color: #FFFFFF;
+          background: linear-gradient(145deg,#18181B,#27272A);
+          color: white;
           display: grid;
           place-items: center;
-          overflow: visible;
-          box-shadow:
-            0 8px 18px -4px rgba(0, 0, 0, 0.2),
-            inset 0 1px 1px rgba(255, 255, 255, 0.25);
-          transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+          overflow: hidden;
+          box-shadow: 0 8px 18px -4px rgba(0,0,0,.2);
+          transition: all .4s ease;
         }
 
         .apple-navbar-scrolled .apple-logo-badge {
@@ -293,87 +314,72 @@ const Navbar = () => {
           border-radius: 12px;
         }
 
-        .logo-pulse-ring {
-          position: absolute;
-          inset: -2px;
-          border-radius: 16px;
-          border: 1.5px solid rgba(0, 113, 227, 0.45);
-          opacity: 0;
-          transform: scale(0.95);
-          pointer-events: none;
-          transition: all 0.4s ease;
-        }
-
-        .apple-logo:hover .logo-pulse-ring {
-          animation: badgePulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-        }
-
-        @keyframes badgePulse {
-          0% {
-            opacity: 0.85;
-            transform: scale(1);
-          }
-          100% {
-            opacity: 0;
-            transform: scale(1.38);
-          }
-        }
-
         .logo-letter {
-          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-family: 'Plus Jakarta Sans',sans-serif;
           font-size: 19px;
           font-weight: 800;
-          transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+          transition: .3s ease;
         }
 
         .logo-hover-icon {
           position: absolute;
           font-size: 15px;
-          color: #FFFFFF;
-          transform: translateY(18px) scale(0.5) rotate(-15deg);
+          transform: translateY(18px);
           opacity: 0;
-          transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition: .3s ease;
+        }
+
+        .logo-pulse-ring {
+          position: absolute;
+          inset: -2px;
+          border-radius: 16px;
+          border: 1.5px solid rgba(0,113,227,.45);
+          opacity: 0;
+          pointer-events: none;
         }
 
         .apple-logo:hover .apple-logo-badge {
-          background: linear-gradient(135deg, #0071E3 0%, #38BDF8 100%);
-          transform: rotate(-8deg) scale(1.07);
-          box-shadow: 0 10px 24px -4px rgba(0, 113, 227, 0.45);
+          background: linear-gradient(135deg,#0071E3,#38BDF8);
+          transform: rotate(-8deg) scale(1.06);
         }
 
         .apple-logo:hover .logo-letter {
-          transform: translateY(-18px) scale(0.7);
+          transform: translateY(-18px);
           opacity: 0;
         }
 
         .apple-logo:hover .logo-hover-icon {
-          transform: translateY(0) scale(1) rotate(0deg);
+          transform: translateY(0);
           opacity: 1;
+        }
+
+        .apple-logo:hover .logo-pulse-ring {
+          animation: badgePulse 1.4s ease infinite;
+        }
+
+        @keyframes badgePulse {
+          0% { opacity: .85; transform: scale(1); }
+          100% { opacity: 0; transform: scale(1.38); }
         }
 
         .apple-logo-text {
           display: flex;
           flex-direction: column;
+          min-width: 0;
         }
 
         .apple-logo-name {
-          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-family: 'Plus Jakarta Sans',sans-serif;
           color: #0F172A;
           font-size: 21px;
           font-weight: 800;
-          letter-spacing: -0.6px;
-          line-height: 1.05;
+          letter-spacing: -.6px;
+          line-height: 1.1;
+          white-space: nowrap;
         }
 
         .logo-dot {
           color: #0071E3;
-          display: inline-block;
-          transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .apple-logo:hover .logo-dot {
-          transform: translateY(-3px) scale(1.3);
-          color: #38BDF8;
         }
 
         .apple-logo-sub {
@@ -385,44 +391,44 @@ const Navbar = () => {
           letter-spacing: 1.5px;
           color: #64748B;
           margin-top: 3px;
+          white-space: nowrap;
         }
 
         .status-beacon {
           width: 6px;
           height: 6px;
+          flex-shrink: 0;
           border-radius: 50%;
           background: #10B981;
-          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
           animation: beaconPing 2.2s infinite;
         }
 
         @keyframes beaconPing {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
-          60% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+          0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.45); }
+          60% { box-shadow: 0 0 0 5px rgba(16,185,129,0); }
         }
 
-        /* =========================
-           NAV LINKS & MICRO-INTERACTIONS
-        ========================= */
+        /* DESKTOP NAVIGATION */
+
         .apple-nav-menu {
           display: flex;
           align-items: center;
           gap: 16px;
+          min-width: 0;
         }
 
         .apple-nav-links {
           display: flex;
           align-items: center;
           gap: 4px;
-          background: rgba(241, 245, 249, 0.85);
+          background: rgba(241,245,249,.85);
           padding: 4px;
           border-radius: 999px;
-          border: 1px solid rgba(15, 23, 42, 0.05);
-          box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+          border: 1px solid rgba(15,23,42,.05);
+          box-shadow: inset 0 1px 2px rgba(15,23,42,.03);
         }
 
         .apple-nav-link {
-          position: relative;
           display: inline-flex;
           align-items: center;
           gap: 7px;
@@ -432,15 +438,16 @@ const Navbar = () => {
           font-size: 13.5px;
           font-weight: 500;
           text-decoration: none;
+          white-space: nowrap;
           cursor: pointer;
-          transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all .28s ease;
         }
 
         .apple-link-icon {
           font-size: 12px;
           color: #94A3B8;
           display: inline-flex;
-          transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+          transition: .3s ease;
         }
 
         .apple-link-dot {
@@ -450,32 +457,28 @@ const Navbar = () => {
           background: #0071E3;
           opacity: 0;
           transform: scale(0);
-          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition: .3s ease;
         }
 
         .apple-nav-link:hover {
           color: #0F172A;
-          background: rgba(255, 255, 255, 0.75);
+          background: rgba(255,255,255,.75);
         }
 
         .apple-nav-link:hover .apple-link-icon {
           color: #0071E3;
-          transform: translateY(-2px) scale(1.15);
+          transform: translateY(-2px);
         }
 
-        /* ACTIVE PILL STATE */
         .apple-nav-link.apple-nav-active {
-          background: #FFFFFF;
+          background: white;
           color: #0071E3;
           font-weight: 600;
-          box-shadow:
-            0 4px 12px -2px rgba(15, 23, 42, 0.08),
-            0 1px 2px rgba(0, 113, 227, 0.08);
+          box-shadow: 0 4px 12px -2px rgba(15,23,42,.08);
         }
 
         .apple-nav-link.apple-nav-active .apple-link-icon {
           color: #0071E3;
-          transform: scale(1.08);
         }
 
         .apple-nav-link.apple-nav-active .apple-link-dot {
@@ -483,9 +486,8 @@ const Navbar = () => {
           transform: scale(1);
         }
 
-        /* =========================
-           NEXT-GEN CTA BUTTON
-        ========================= */
+        /* CTA */
+
         .apple-talk-btn {
           position: relative;
           display: inline-flex;
@@ -496,116 +498,79 @@ const Navbar = () => {
           text-decoration: none;
           cursor: pointer;
           overflow: hidden;
-          background: linear-gradient(135deg, #0071E3, #38BDF8, #6366F1);
-          box-shadow: 0 8px 20px -6px rgba(0, 113, 227, 0.45);
-          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-                      box-shadow 0.3s ease;
+          flex-shrink: 0;
+          background: linear-gradient(135deg,#0071E3,#38BDF8,#6366F1);
+          box-shadow: 0 8px 20px -6px rgba(0,113,227,.45);
+          transition: .3s ease;
         }
 
         .apple-talk-bg {
           position: absolute;
           inset: 1.5px;
           border-radius: 999px;
-          background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-          transition: opacity 0.35s ease;
-          z-index: 0;
+          background: linear-gradient(135deg,#0F172A,#1E293B);
+          transition: opacity .35s ease;
         }
 
         .apple-talk-content {
           position: relative;
-          z-index: 1;
           display: inline-flex;
           align-items: center;
           gap: 9px;
           padding: 9px 20px;
           border-radius: 999px;
-          color: #FFFFFF;
+          color: white;
           font-size: 13.5px;
           font-weight: 600;
-          letter-spacing: -0.1px;
-          overflow: hidden;
-        }
-
-        /* Diagonal Glass Shine */
-        .apple-talk-content::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -120%;
-          width: 65%;
-          height: 100%;
-          background: linear-gradient(
-            115deg,
-            transparent,
-            rgba(255, 255, 255, 0.35),
-            transparent
-          );
-          transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .apple-talk-btn:hover {
-          transform: translateY(-2px) scale(1.02);
-          box-shadow: 0 12px 26px -6px rgba(0, 113, 227, 0.55);
-        }
-
-        .apple-talk-btn:hover .apple-talk-bg {
-          opacity: 0;
-        }
-
-        .apple-talk-btn:hover .apple-talk-content::before {
-          left: 140%;
-        }
-
-        .apple-talk-btn:active {
-          transform: translateY(0) scale(0.97);
+          white-space: nowrap;
         }
 
         .apple-talk-arrow {
           display: inline-flex;
           font-size: 11px;
           color: #38BDF8;
-          transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+          transition: .3s ease;
+        }
+
+        .apple-talk-btn:hover {
+          transform: translateY(-2px) scale(1.02);
+          box-shadow: 0 12px 26px -6px rgba(0,113,227,.55);
+        }
+
+        .apple-talk-btn:hover .apple-talk-bg {
+          opacity: 0;
         }
 
         .apple-talk-btn:hover .apple-talk-arrow {
-          color: #FFFFFF;
-          transform: translate(3px, -3px) scale(1.1);
+          color: white;
+          transform: translate(3px,-3px);
         }
 
-        /* =========================
-           MOBILE MENU & BACKDROP
-        ========================= */
-        .apple-nav-backdrop {
-          display: none;
-        }
+        /* MOBILE BUTTON */
 
         .apple-mobile-toggle {
           display: none;
           width: 42px;
           height: 42px;
-          border: 1px solid rgba(15, 23, 42, 0.08);
+          flex-shrink: 0;
+          border: 1px solid rgba(15,23,42,.08);
           border-radius: 14px;
-          background: rgba(241, 245, 249, 0.9);
+          background: rgba(241,245,249,.9);
           color: #0F172A;
           font-size: 17px;
           cursor: pointer;
-          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition: .3s ease;
         }
 
         .toggle-icon-wrap {
           display: grid;
           place-items: center;
-          transition: transform 0.3s ease;
-        }
-
-        .apple-mobile-toggle:hover {
-          background: #FFFFFF;
-          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+          transition: transform .3s ease;
         }
 
         .apple-mobile-toggle.is-active {
           background: #0F172A;
-          color: #FFFFFF;
+          color: white;
           border-color: #0F172A;
         }
 
@@ -613,27 +578,20 @@ const Navbar = () => {
           transform: rotate(90deg);
         }
 
-        @media (max-width: 880px) {
+        .apple-nav-backdrop {
+          display: none;
+        }
+
+        /* TABLET AND MOBILE */
+
+        @media (max-width: 1024px) {
+
           .apple-nav-wrapper.is-scrolled {
             padding: 10px 12px 0;
           }
 
-          .apple-nav-backdrop {
-            display: block;
-            position: fixed;
-            inset: 0;
-            z-index: 9998;
-            background: rgba(15, 23, 42, 0.25);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-          }
-
-          .apple-nav-backdrop.is-visible {
-            opacity: 1;
-            visibility: visible;
+          .apple-navbar-scrolled {
+            border-radius: 22px;
           }
 
           .apple-mobile-toggle {
@@ -641,37 +599,62 @@ const Navbar = () => {
             place-items: center;
           }
 
+          .apple-nav-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(15,23,42,.28);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: .3s ease;
+          }
+
+          .apple-nav-backdrop.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+          }
+
           .apple-nav-menu {
             position: absolute;
             top: calc(100% + 10px);
             left: 12px;
             right: 12px;
+            width: auto;
+            max-height: calc(100dvh - 110px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
             flex-direction: column;
             align-items: stretch;
             gap: 14px;
             padding: 16px;
             border-radius: 26px;
-            background: rgba(255, 255, 255, 0.96);
+            background: rgba(255,255,255,.97);
             backdrop-filter: saturate(180%) blur(24px);
             -webkit-backdrop-filter: saturate(180%) blur(24px);
-            border: 1px solid rgba(15, 23, 42, 0.08);
-            box-shadow:
-              0 28px 56px -12px rgba(15, 23, 42, 0.18),
-              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(15,23,42,.08);
+            box-shadow: 0 28px 56px -12px rgba(15,23,42,.18);
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-14px) scale(0.96);
+            pointer-events: none;
+            transform: translateY(-14px) scale(.97);
             transform-origin: top center;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all .3s ease;
           }
 
           .apple-nav-menu.apple-menu-open {
             opacity: 1;
             visibility: visible;
+            pointer-events: auto;
             transform: translateY(0) scale(1);
           }
 
           .apple-nav-links {
+            width: 100%;
             flex-direction: column;
             align-items: stretch;
             background: transparent;
@@ -682,16 +665,15 @@ const Navbar = () => {
           }
 
           .apple-nav-link {
+            width: 100%;
             padding: 13px 16px;
             border-radius: 16px;
             font-size: 15px;
             opacity: 0;
             transform: translateX(-10px);
-            transition:
-              opacity 0.3s ease,
-              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.25s ease,
-              color 0.25s ease;
+            transition: opacity .3s ease,
+                        transform .3s ease,
+                        background .25s ease;
             transition-delay: calc(var(--i) * 45ms);
           }
 
@@ -721,10 +703,132 @@ const Navbar = () => {
           }
         }
 
+        /* SMALL MOBILE */
+
+        @media (max-width: 480px) {
+
+          .apple-nav-inner {
+            height: 66px;
+            padding: 0 15px;
+            gap: 10px;
+          }
+
+          .apple-navbar-scrolled .apple-nav-inner {
+            height: 58px;
+            padding: 0 12px;
+          }
+
+          .apple-logo {
+            gap: 9px;
+          }
+
+          .apple-logo-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+          }
+
+          .apple-logo-name {
+            font-size: clamp(16px, 4.5vw, 19px);
+            letter-spacing: -.5px;
+          }
+
+          .apple-logo-sub {
+            font-size: 8px;
+            letter-spacing: 1.1px;
+          }
+
+          .apple-mobile-toggle {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+          }
+
+          .apple-nav-wrapper.is-scrolled {
+            padding: 8px 8px 0;
+          }
+
+          .apple-navbar-scrolled {
+            border-radius: 18px;
+          }
+
+          .apple-nav-menu {
+            left: 8px;
+            right: 8px;
+            border-radius: 20px;
+            padding: 14px;
+          }
+
+          .apple-navbar-scrolled .apple-scroll-track {
+            left: 18px;
+            right: 18px;
+          }
+        }
+
+        /* EXTRA SMALL MOBILE */
+
+        @media (max-width: 350px) {
+
+          .apple-nav-inner {
+            padding: 0 10px;
+            gap: 7px;
+          }
+
+          .apple-logo {
+            gap: 7px;
+          }
+
+          .apple-logo-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+          }
+
+          .apple-logo-name {
+            font-size: 15px;
+          }
+
+          .apple-logo-sub {
+            font-size: 7px;
+            letter-spacing: .9px;
+          }
+
+          .apple-mobile-toggle {
+            width: 36px;
+            height: 36px;
+          }
+        }
+
+        /* LARGE DESKTOP */
+
+        @media (min-width: 1025px) {
+          .apple-nav-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+          }
+
+          .apple-mobile-toggle {
+            display: none;
+          }
+        }
+
+        /* ACCESSIBILITY */
+
+        .apple-logo:focus-visible,
+        .apple-nav-link:focus-visible,
+        .apple-talk-btn:focus-visible,
+        .apple-mobile-toggle:focus-visible {
+          outline: 3px solid #38BDF8;
+          outline-offset: 4px;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          *, *::before, *::after {
-            animation-duration: 0.01ms !important;
-            transition-duration: 0.01ms !important;
+          .apple-nav-wrapper *,
+          .apple-nav-backdrop {
+            animation: none !important;
+            transition-duration: .01ms !important;
+            scroll-behavior: auto !important;
           }
         }
       `}</style>
