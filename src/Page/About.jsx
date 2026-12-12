@@ -923,7 +923,7 @@ const About = () => {
                 {/* BUTTONS */}
                 <div className="apple-about-buttons">
                   <a
-                    href="/rathod aryan _cv.pdf"
+                    href="/rathod%20aryan%20_cv.pdf"
                     download
                     className="apple-btn-primary"
                   >
