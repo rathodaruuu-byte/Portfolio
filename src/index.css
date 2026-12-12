@@ -145,3 +145,22 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.16);
+  color: #0071e3;
+}

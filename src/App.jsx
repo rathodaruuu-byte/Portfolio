@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import Navbar from "./Page/Navbar";
 import Home from "./Page/Home";
@@ -14,27 +15,26 @@ import FoodDeliveryApp from "./Projects/FoodDeliveryApp";
 import ChatApplication from "./Projects/ChatApplication";
 import AdminDashboard from "./Projects/AdminDashboard";
 
+// Page change hone par instantly top par scroll kare
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null;
+};
+
 const Portfolio = () => {
   return (
     <>
       <Navbar />
-
       <main>
-        <section id="home">
-          <Home />
-        </section>
-
-        <section id="about">
-          <About />
-        </section>
-
-        <section id="projects">
-          <Projects />
-        </section>
-
-        <section id="contact">
-          <Contact />
-        </section>
+        <Home />
+        <About />
+        <Projects />
+        <Contact />
       </main>
     </>
   );
@@ -42,18 +42,25 @@ const Portfolio = () => {
 
 const App = () => {
   return (
-    <Routes>
-      {/* Portfolio Home */}
-      <Route path="/" element={<Portfolio />} />
+    <>
+      <ScrollToTop />
+      <Routes>
+        {/* Portfolio Home */}
+        <Route path="/" element={<Portfolio />} />
 
-      {/* Project Detail Pages */}
-      <Route path="/ecommerce" element={<ECommerceApp />} />
-      <Route path="/portfolio" element={<PortfolioWebsite />} />
-      <Route path="/blog" element={<BlogPlatform />} />
-      <Route path="/food-delivery" element={<FoodDeliveryApp />} />
-      <Route path="/chat-app" element={<ChatApplication />} />
-      <Route path="/admin-dashboard" element={<AdminDashboard />} />
-    </Routes>
+        {/* Project Detail Pages */}
+        <Route path="/ecommerce" element={<ECommerceApp />} />
+        <Route path="/portfolio" element={<PortfolioWebsite />} />
+        <Route path="/pothfolio" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/blog" element={<BlogPlatform />} />
+        <Route path="/food-delivery" element={<FoodDeliveryApp />} />
+        <Route path="/chat-app" element={<ChatApplication />} />
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+
+        {/* Fallback for unknown routes */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 };
 
